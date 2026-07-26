@@ -1,0 +1,190 @@
+@{
+    var controller = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var isDashboard = controller == "Home";
+}
+
+<!DOCTYPE html>
+
+<html lang="en"
+      class="light-style layout-navbar-fixed layout-menu-fixed @(isDashboard ? "" : "layout-menu-collapsed")"
+      dir="ltr"
+      data-theme="theme-default"
+      data-assets-path="~/Content/"
+      data-template="vertical-menu-template-free">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Homes</title>
+
+  
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Sneat Core CSS -->
+    <link rel="stylesheet" href="~/Content/vendor/css/core.css" />
+    <link rel="stylesheet" href="~/Content/vendor/css/theme-raspberry-dark.css" />
+    <link rel="stylesheet" href="~/Content/css/demo.css" />
+
+
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="~/Content/vendor/fonts/boxicons.css" />
+    ```
+
+    <!-- Helpers -->
+    <script src="~/Content/vendor/js/helpers.js"></script>
+    <script src="~/Content/js/config.js"></script>
+</head>
+
+<body>
+
+    ```
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+
+            <!-- ================= SIDEBAR ================= -->
+            <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+
+                <!-- Logo -->
+                <div class="app-brand demo d-flex justify-content-between align-items-center px-3">
+
+                    <a href="@Url.Action("Index","Home")" class="app-brand-link text-decoration-none">
+                        <span class="fw-bold text-uppercase">Happy Homes</span>
+                    </a>
+
+                    <!-- Toggle -->
+                    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large">
+                        <i class="bx bx-chevron-left bx-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Menu -->
+                <ul class="menu-inner py-0">
+
+                    <li class="menu-item @(controller=="Home" ? "active" : "")">
+                        <a href="@Url.Action("Index","Home")" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                            <div>Dashboard</div>
+                        </a>
+                    </li>
+
+                    <li class="menu-item @(controller=="Students" ? "active" : "")">
+                        <a href="@Url.Action("Index","Students")" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-user"></i>
+                            <div>Students</div>
+                        </a>
+                    </li>
+
+                    <li class="menu-item @(controller=="Rooms" ? "active" : "")">
+                        <a href="@Url.Action("Index","Rooms")" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-bed"></i>
+                            <div>Rooms</div>
+                        </a>
+                    </li>
+
+                    <li class="menu-item @(controller=="Payments" ? "active" : "")">
+                        <a href="@Url.Action("Index","Payments")" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-credit-card"></i>
+                            <div>Payments</div>
+                        </a>
+                    </li>
+
+                    <li class="menu-item @(controller=="Expenses" ? "active" : "")">
+                        <a href="@Url.Action("Index","Expenses")" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-wallet"></i>
+                            <div>Expenses</div>
+                        </a>
+                    </li>
+
+                    <li class="menu-item @(controller=="Users" ? "active" : "")">
+                        <a href="@Url.Action("Index","Users")" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-user-circle"></i>
+                            <div>Users</div>
+                        </a>
+                    </li>
+
+                </ul>
+            </aside>
+
+            <!-- ================= MAIN ================= -->
+            <div class="layout-page">
+
+                <!-- NAVBAR -->
+                <nav class="layout-navbar navbar navbar-expand-xl navbar-detached bg-navbar-theme">
+
+                    <div class="container-fluid d-flex justify-content-end">
+
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle hide-arrow" href="#" data-bs-toggle="dropdown">
+
+                                <div class="avatar avatar-online">
+                                    @{
+                                        var username = Session["Username"] != null
+                                            ? Session["Username"].ToString()
+                                            : "A";
+
+                                        var initial = username.Substring(0, 1).ToUpper();
+                                    }
+
+                                    <span class="avatar-initial rounded-circle bg-label-primary">
+                                        @initial
+                                    </span>
+                                </div>
+
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="@Url.Action("Logout","Account")">
+                                        <i class="bx bx-power-off me-2"></i> Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                </nav>
+
+                <!-- CONTENT -->
+                <div class="content-wrapper">
+
+                    <div class="container-xxl flex-grow-1 py-3">
+                        @RenderBody()
+                    </div>
+
+                    <footer class="content-footer footer bg-footer-theme text-center py-3">
+                        © @DateTime.Now.Year — HappyHomes
+                    </footer>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= JS ================= -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Sneat -->
+    <script src="~/Content/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="~/Content/vendor/js/menu.js"></script>
+    <script src="~/Content/js/main.js"></script>
+
+    <!-- ✅ ADD THIS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+
+</body>
+</html>

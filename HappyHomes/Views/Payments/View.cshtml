@@ -1,0 +1,89 @@
+@model HappyHomes.Data.Entities.Payment
+
+@{
+    ViewBag.Title = "View Payment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <!-- HEADER -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 text-primary">Payment Details</h5>
+
+            <a href="@Url.Action("Index", "Payments")" class="btn btn-secondary btn-sm">
+                Back
+            </a>
+        </div>
+
+        <!-- BODY -->
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <!-- STUDENT NAME -->
+                <div class="col-md-6">
+                    <label class="form-label">Student Name</label>
+                    <div class="form-control bg-light">@Model.Student.FullName</div>
+                </div>
+
+                <!-- ROOM -->
+                <div class="col-md-6">
+                    <label class="form-label">Room</label>
+                    <div class="form-control bg-light">@Model.Student.Room.RoomNumber</div>
+                </div>
+
+                <!-- AMOUNT -->
+                <div class="col-md-6">
+                    <label class="form-label">Amount</label>
+                    <div class="form-control bg-light">@Model.Amount</div>
+                </div>
+
+                <!-- MONTH -->
+                <div class="col-md-6">
+                    <label class="form-label">Month</label>
+                    <div class="form-control bg-light">
+                        @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(Model.PaymentMonth)
+                    </div>
+                </div>
+
+                <!-- YEAR -->
+                <div class="col-md-6">
+                    <label class="form-label">Year</label>
+                    <div class="form-control bg-light">@Model.PaymentYear</div>
+                </div>
+
+                <!-- PAYMENT MODE -->
+                <div class="col-md-6">
+                    <label class="form-label">Payment Mode</label>
+                    <div class="form-control bg-light">@Model.PaymentMode</div>
+                </div>
+
+                <!-- STATUS -->
+                <div class="col-md-6">
+                    <label class="form-label">Status</label>
+                    <div class="form-control bg-light">
+                        @if (Model.PaymentStatus == "Paid")
+                        {
+                            <span class="badge bg-success">@Model.PaymentStatus</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">@Model.PaymentStatus</span>
+                        }
+                    </div>
+                </div>
+
+                <!-- PAYMENT DATE -->
+                <div class="col-md-6">
+                    <label class="form-label">Payment Date</label>
+                    <div class="form-control bg-light">@Model.PaymentDate.ToString("dd MMM yyyy HH:mm")</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

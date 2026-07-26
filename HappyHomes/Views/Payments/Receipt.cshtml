@@ -1,0 +1,143 @@
+@model dynamic
+@{
+    Layout = null;   // important for clean PDF
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Receipt</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        .title {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .no-border td {
+            border: none;
+            text-align: left;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .btn-print {
+            margin-top: 20px;
+        }
+
+        @@media print {
+            .btn-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="title">
+        Happy Home Girls Hostel<br />
+        Super Luxury/Deluxe and PG<br />
+        Nirmal Nagar, Edulabad, Ghatkeshar - 501301
+    </div>
+
+    <h3 style="text-align:center;">Payment Receipt</h3>
+
+    <table class="no-border">
+        <tr>
+            <td>Receipt No : @Model.PaymentId</td>
+            <td class="right">Date : @DateTime.Now.ToString("dd-MM-yyyy")</td>
+        </tr>
+        <tr>
+            <td>Name : @Model.Student.FullName</td>
+            <td>Phone : @Model.Student.StudentPhone</td>
+        </tr>
+        <tr>
+            <td>Month : @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(Model.PaymentMonth)</td>
+        </tr>
+    </table>
+
+    <table>
+        <tr>
+            <th>Sl.No</th>
+            <th>Particulars</th>
+            <th>Amount</th>
+            <th>Tax</th>
+            <th>Payment Type</th>
+            <th>Final Amount</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Hostel Fees</td>
+            <td>@Model.Amount</td>
+            <td>0</td>
+            <td>@Model.PaymentMode</td>
+            <td>@Model.Amount</td>
+        </tr>
+
+        <tr>
+            <td colspan="5" class="right"><b>TOTAL</b></td>
+            <td>@Model.Amount</td>
+        </tr>
+    </table>
+
+    <br />
+
+    <p>Paid Amount : @Model.Amount</p>
+    <p>Due Amount : 0</p>
+
+    <br /><br />
+    <p>Signature : __________</p>
+
+    <div class="actions btn-print">
+        <button style="padding: 10px 20px; font-size: 16px; cursor: pointer; margin-right: 10px;" onclick="window.print()">Print</button>
+        <button style="padding: 10px 20px; font-size: 16px; cursor: pointer;" onclick="downloadPDF()">Download PDF</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadPDF() {
+            var element = document.body.cloneNode(true);
+            // Remove buttons from the downloaded PDF
+            var actions = element.querySelector('.actions');
+            if (actions) {
+                actions.parentNode.removeChild(actions);
+            }
+
+            var opt = {
+                margin:       0.5,
+                filename:     'Receipt_@Model.PaymentId' + '.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            // New Promise-based usage:
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>

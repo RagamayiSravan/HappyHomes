@@ -1,0 +1,105 @@
+@{
+    ViewBag.Title = "Payments";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+        <h5 class="mb-0 text-primary fw-bold">
+            Payments List
+        </h5>
+
+        <button class="btn btn-primary" onclick="openCreate()">
+            + Add Payment
+        </button>
+
+    </div>
+
+    <div class="card-body">
+
+        <table id="paymentTable"
+               class="table table-striped table-hover table-bordered align-middle w-100">
+            <thead class="table-dark">
+                <tr>
+                    <th>Student</th>
+                    <th>Room</th>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Action</th>
+                </tr>
+            </thead>
+        </table>
+
+    </div>
+
+</div>
+
+@section Scripts{
+
+    <script>
+
+    var table;
+
+    $(document).ready(function () {
+
+        table = $('#paymentTable').DataTable({
+            ajax: {
+                url: '/Payments/GetPayments',
+                type: 'GET',
+                cache: false,
+                dataSrc: ''
+            },
+            columns: [
+                { data: 'Student' },
+                { data: 'Room' },
+                { data: 'PaymentMonth' },
+                { data: 'PaymentYear' },
+                { data: 'Amount' },
+                {
+                    data: 'PaymentStatus',
+                    render: function (data) {
+                        if (data === "Paid")
+                            return `<span class="badge bg-success">Paid</span>`;
+                        else
+                            return `<span class="badge bg-danger">Pending</span>`;
+                    }
+                },
+                {
+                    data: 'PaymentId',
+                    render: function (data) {
+                        return `
+        <button class="btn btn-sm btn-info me-1"
+            onclick="viewPayment(${data})">
+            View
+        </button>
+
+        <button class="btn btn-sm btn-danger"
+            onclick="generatePdf(${data})">
+            PDF
+        </button>
+    `;
+                    }
+                }
+            ]
+        });
+
+    });
+
+    function openCreate() {
+        window.location.href = '@Url.Action("Create", "Payments")';
+    }
+
+    function viewPayment(id) {
+        window.location.href = '@Url.Action("View", "Payments")/' + id;
+    }
+
+        function generatePdf(id) {
+            window.open('/Payments/Receipt?id=' + id, '_blank');
+        }
+    </script>
+
+}

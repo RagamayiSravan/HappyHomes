@@ -1,0 +1,12 @@
+D:\10xsf\HappyHomes\HappyHomes.Data\bin\Debug\HappyHomes.Data.dll
+D:\10xsf\HappyHomes\HappyHomes.Data\bin\Debug\HappyHomes.Data.pdb
+D:\10xsf\HappyHomes\HappyHomes.Data\obj\Debug\HappyHomes.Data.csproj.AssemblyReference.cache
+D:\10xsf\HappyHomes\HappyHomes.Data\obj\Debug\HappyHomes.Data.csproj.CoreCompileInputs.cache
+D:\10xsf\HappyHomes\HappyHomes.Data\obj\Debug\HappyHomes.Data.dll
+D:\10xsf\HappyHomes\HappyHomes.Data\obj\Debug\HappyHomes.Data.pdb
+D:\10xsf\HappyHomes\HappyHomes.Data\bin\Debug\HappyHomes.Data.dll.config
+D:\10xsf\HappyHomes\HappyHomes.Data\bin\Debug\EntityFramework.dll
+D:\10xsf\HappyHomes\HappyHomes.Data\bin\Debug\EntityFramework.SqlServer.dll
+D:\10xsf\HappyHomes\HappyHomes.Data\bin\Debug\EntityFramework.xml
+D:\10xsf\HappyHomes\HappyHomes.Data\bin\Debug\EntityFramework.SqlServer.xml
+D:\10xsf\HappyHomes\HappyHomes.Data\obj\Debug\HappyHom.C62812B0.Up2Date

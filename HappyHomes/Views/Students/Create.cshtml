@@ -1,0 +1,150 @@
+@{
+    ViewBag.Title = "Create Student";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <!-- HEADER -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 text-primary">Add Student</h5>
+
+            <a href="/Students" class="btn btn-secondary btn-sm">
+                Back
+            </a>
+        </div>
+
+        <!-- BODY -->
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <!-- FULL NAME -->
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="FullName" class="form-control" placeholder="Enter full name" />
+                </div>
+
+                <!-- PHONE -->
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input type="text" id="StudentPhone" class="form-control" placeholder="Enter phone" />
+                </div>
+
+                <!-- ROOM -->
+                <div class="col-md-6">
+                    <label class="form-label">Room</label>
+                    <select id="RoomId" class="form-select">
+                        <option value="">Select Room</option>
+                        @foreach (var room in ViewBag.Rooms)
+                        {
+                            <option value="@room.RoomId">@room.RoomNumber</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- JOIN DATE -->
+                <div class="col-md-6">
+                    <label class="form-label">Join Date</label>
+                    <input type="date" id="JoinDate" class="form-control" />
+                </div>
+
+                <!-- ADDRESS -->
+                <div class="col-md-12">
+                    <label class="form-label">Address</label>
+                    <textarea id="Address" class="form-control" rows="2"></textarea>
+                </div>
+
+                <!-- PERMANENT ADDRESS -->
+                <div class="col-md-12">
+                    <label class="form-label">Permanent Address</label>
+                    <textarea id="PermanentAddress" class="form-control" rows="2"></textarea>
+                </div>
+
+            </div>
+
+            <!-- PARENT SECTION -->
+            <hr class="my-4" />
+            <h6 class="text-muted">Parent Details</h6>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Father Name</label>
+                    <input type="text" id="FatherName" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Father Phone</label>
+                    <input type="text" id="FatherPhone" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Mother Name</label>
+                    <input type="text" id="MotherName" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Mother Phone</label>
+                    <input type="text" id="MotherPhone" class="form-control" />
+                </div>
+
+            </div>
+
+            <!-- OTHER -->
+            <hr class="my-4" />
+            <h6 class="text-muted">Other Details</h6>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Guardian</label>
+                    <input type="text" id="Guardian" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Aadhar Number</label>
+                    <input type="text" id="AadharCardNumber" class="form-control" />
+                </div>
+
+            </div>
+
+            <div class="mt-4 text-end">
+                <a href="@Url.Action("Index", "Students")" class="btn btn-outline-secondary me-2">Cancel</a>
+                <button type="button" class="btn btn-primary px-4" onclick="saveStudent()">Save</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        function saveStudent() {
+
+            var obj = {
+                StudentId: 0,
+                FullName: $('#FullName').val(),
+                StudentPhone: $('#StudentPhone').val(),
+                Address: $('#Address').val(),
+                PermanentAddress: $('#PermanentAddress').val(),
+                RoomId: $('#RoomId').val(),
+                JoinDate: $('#JoinDate').val(),
+                FatherName: $('#FatherName').val(),
+                FatherPhone: $('#FatherPhone').val(),
+                MotherName: $('#MotherName').val(),
+                MotherPhone: $('#MotherPhone').val(),
+                Guardian: $('#Guardian').val(),
+                AadharCardNumber: $('#AadharCardNumber').val()
+            };
+
+            $.post('/Students/Save', obj, function () {
+                window.location.href = '@Url.Action("Index", "Students")';
+            }).fail(function (xhr, status, error) {
+                alert("Error saving student: " + xhr.responseText || error);
+            });
+        }
+    </script>
+}

@@ -1,0 +1,122 @@
+
+
+@{
+    ViewBag.Title = "Student";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+        <h5 class="mb-0 text-primary fw-bold">
+            Students List
+        </h5>
+
+        <button class="btn btn-primary"
+                onclick="openCreate()">
+            + Add Student
+        </button>
+
+    </div>
+
+    <div class="card-body">
+
+        <table id="studentTable"
+               class="table table-striped table-hover table-bordered align-middle w-100">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Room</th>
+                   
+                    <th style="width:120px;">Action</th>
+                </tr>
+            </thead>
+        </table>
+
+    </div>
+
+</div>
+
+
+
+
+@section Scripts{
+
+    <script>
+
+        var table;
+
+        $(document).ready(function () {
+
+            table = $('#studentTable').DataTable({
+                ajax: {
+                    url: '/Students/GetStudents',
+                    type: 'GET',
+                    cache: false,
+                    dataSrc: ''
+                },
+                columns: [
+                    { data: 'FullName' },
+                    { data: 'StudentPhone' }, // ✅ FIXED
+                    { data: 'Room' },
+                   
+                    {
+                        data: 'StudentId',
+                        render: function (data) {
+                            return `
+        <button class="btn btn-sm btn-info me-1"
+            onclick="viewStudent(${data})">
+            View
+        </button>
+
+        <button class="btn btn-sm btn-warning"
+            onclick="editStudent(${data})">
+            Edit
+        </button>
+    `;
+                        }
+                    }
+
+                ]
+            });
+
+        });
+
+        function openCreate() {
+            window.location.href = '@Url.Action("Create", "Students")';
+        }
+
+        function saveStudent() {
+
+            var obj = {
+                StudentId: $('#StudentId').val(),
+                FullName: $('#FullName').val(),
+            
+                Address: $('#Address').val(),
+                RoomId: $('#RoomId').val(),
+                BedNumber: $('#BedNumber').val(),
+                JoinDate: $('#JoinDate').val()
+            };
+
+            $.post('/Students/Save', obj, function () {
+
+                $('#studentModal').modal('hide');
+                table.ajax.reload();
+
+            });
+        }
+
+
+        function viewStudent(id) {
+            window.location.href = '@Url.Action("View", "Students")/' + id;
+        }
+
+        function editStudent(id) {
+            window.location.href = '@Url.Action("Edit", "Students")/' + id;
+        }
+
+    </script>
+
+}
